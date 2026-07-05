@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Hoss - Search &amp; Profile</title>
+    <link rel="search" 
+      type="application/opensearchdescription+xml" 
+      title="Big Hoss" 
+      href="/opensearch.xml">
+<style>
+        :root {
+            /* Search Engine Colors */
+            --goog-blue: #4285f4;
+            --goog-red: #ea4335;
+            --goog-yellow: #fbbc05;
+            --goog-green: #34a853;
+            --goog-gray: #70757a;
+            --goog-link: #1a0dab;
+            --goog-border: #dfe1e5;
+            --goog-bg: #ffffff;
+            --text-color: #202124;
+            
+            /* Profile Card Specific */
+            --primary: #6366f1;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode {
+            --goog-bg: #202124;
+            --text-color: #e8eaed;
+            --goog-border: #3c4043;
+            --goog-link: #8ab4f8;
+            --goog-gray: #bdc1c6;
+            --card-bg: #2d2f31;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', arial, sans-serif; 
+            background: var(--goog-bg); 
+            color: var(--text-color); 
+            transition: background 0.3s;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Top Bar */
+        .top-bar { width: 100%; display: flex; justify-content: flex-end; gap: 15px; align-items: center; margin-bottom: 40px; }
+        #themeToggle { background: none; border: 1px solid var(--goog-border); color: var(--text-color); padding: 8px; border-radius: 50%; cursor: pointer; }
+        #createprofileBtn { background: var(--goog-blue); color: white; border: none; padding: 8px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+        /* Search Section */
+        .logo-container h1 { font-size: 60px; margin-bottom: 20px; text-align: center; }
+        .search-container { width: 100%; max-width: 584px; margin-bottom: 30px; position: sticky; top: 0; background: var(--goog-bg); z-index: 1000; padding: 10px 0; }
+        .search-input-wrapper { position: relative; display: flex; align-items: center; }
+        input[type="text"] { 
+            width: 100%; padding: 14px 80px 14px 20px; border-radius: 24px; 
+            border: 1px solid var(--goog-border); background: transparent; 
+            color: var(--text-color); outline: none; font-size: 16px;
+            transition: box-shadow 0.2s;
+        }
+        input[type="text"]:focus, .search-container:hover input[type="text"] { 
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28); 
+            border-color: rgba(223, 225, 229, 0);
+        }
+        
+        /* Clear Button & Icons */
+        .search-icons { position: absolute; right: 15px; display: flex; align-items: center; gap: 10px; }
+        .clear-btn { 
+            cursor: pointer; font-size: 20px; color: var(--goog-gray); 
+            display: none; padding: 5px; line-height: 1;
+        }
+        .clear-btn:hover { color: var(--goog-red); }
+        .voice-icon { color: var(--goog-blue); cursor: pointer; font-size: 18px; }
+
+        .tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--goog-border); margin: 20px 0; width: 100%; }
+        .tab { font-size: 14px; color: var(--goog-gray); cursor: pointer; padding-bottom: 8px; }
+        .tab.active { color: var(--goog-blue); border-bottom: 3px solid var(--goog-blue); font-weight: bold; }
+
+        /* Results Area */
+        #results { width: 100%; max-width: 650px; }
+        .result-item { margin-bottom: 25px; animation: fadeIn 0.3s ease; }
+        .result-cite { font-size: 13px; color: var(--goog-gray); margin-bottom: 4px; display: block; }
+        .result-title { font-size: 19px; color: var(--goog-link); text-decoration: none; }
+        .result-title:hover { text-decoration: underline; }
+        .result-desc { font-size: 14px; color: var(--goog-gray); line-height: 1.5; margin-top: 5px; }
+
+        /* Profile Card Integration */
+        #featured-profile { display: none; margin-bottom: 30px; }
+        .card {
+            background: var(--card-bg); border-radius: 16px; box-shadow: var(--shadow);
+            width: 100%; max-width: 320px; padding: 2rem; text-align: center;
+            border: 1px solid var(--goog-border);
+        }
+        .profile-img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--primary); margin-bottom: 10px; }
+        .name { font-size: 1.2rem; color: var(--text-color); margin: 5px 0; }
+        .title { color: var(--goog-gray); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .stats { display: flex; justify-content: space-around; border-top: 1px solid var(--goog-border); margin-top: 15px; padding-top: 15px; }
+        .stat-value { font-weight: bold; display: block; color: var(--text-color); }
+        .stat-label { font-size: 11px; color: var(--goog-gray); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+<style>
+        @keyframes rainbow-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style></head>
+<body class="">
+
+    <div class="top-bar">
+<button id="themeToggle" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+</button>
+        <button id="createprofileBtn" class="ai-style-change-3">create profile</button>
+    </div>
+
+    <div class="logo-container">
+        <h1 id="rainbow-logo" class="ai-style-change-1"><span style="color: inherit;">B</span><span style="color: inherit;">i</span><span style="color: inherit;">g</span> <span style="color: inherit;">H</span><span style="color: inherit;">o</span><span style="color: inherit;">s</span><span style="color: inherit;">s</span></h1>
+    </div>
+
+    <div class="search-container">
+        <div class="search-input-wrapper">
+            <input id="search-input" type="text" placeholder="Search the famous web..." aria-label="Search the famous web">
+            <div class="search-icons">
+                <span id="clear-search" class="clear-btn" style="display: none;">×</span>
+               <span class="voice-icon">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+        <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+    </svg>
+</span>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active">All</div>
+            <div class="tab">Images</div>
+            <div class="tab">AI Answers</div>
+        </div>
+    </div>
+        <div id="results">
+    <div id="search-results-list"></div>
+</div>
+    <script src="script.js"></script>
+
+<style>
+    @keyframes rainbow-cycle {
+        0% { color: #ff0000; transform: scale(0.8) rotate(-10deg); }
+        20% { color: #ff7f00; }
+        40% { color: #ffff00; }
+        60% { color: #00ff00; transform: scale(1.1) rotate(10deg); }
+        80% { color: #0000ff; }
+        100% { color: #8b00ff; transform: scale(1) rotate(0deg); }
+    }
+    
+    .rainbow-check {
+        animation: rainbow-cycle 1.5s infinite alternate ease-in-out;
+    }
+
+    .rainbow-text {
+        background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #8b00ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: rainbow-move 3s linear infinite;
+        background-size: 200% auto;
+    }
+
+    @keyframes rainbow-move {
+        to { background-position: 200% center; }
+    }
+</style>
+</body></html>
